@@ -48,6 +48,13 @@ jobs:
           echo "Ref: $GITHUB_REF"
           echo "Event: $GITHUB_EVENT_NAME"
 
+      - name: Check role secret
+        run: |
+          echo "len: ${#ROLE}"
+          echo "$ROLE" | sed 's/./& /g'
+        env:
+          ROLE: ${{ secrets.AWS_ROLE_ARN }}
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:

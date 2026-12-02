@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: production
+
+resources:
+  - deployment-blue.yaml
+  - deployment-green.yaml
+  - service.yaml
+
+images:
+  - name: python-app-blue
+    newName: 109131609571.dkr.ecr.us-east-1.amazonaws.com/olenatrotsko/app
+    newTag: initial
+
+  - name: python-app-green
+    newName: 109131609571.dkr.ecr.us-east-1.amazonaws.com/olenatrotsko/app
+    newTag: initial

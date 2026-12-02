@@ -62,7 +62,7 @@ jobs:
         with:
           context: ./app
           push: true
-          tags: ${{ IMAGE }}:${{ github.sha }}
+          tags: ${{ env.IMAGE }}:${{ github.sha }}
 
   deploy:
     name: Deploy

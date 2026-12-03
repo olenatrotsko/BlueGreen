@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  AWS_REGION: us-east-1
+  AWS_REGION: eu-west-1
   IMAGE: 109131609571.dkr.ecr.us-east-1.amazonaws.com/olenatrotsko/app
 
 jobs:

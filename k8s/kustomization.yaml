@@ -4,15 +4,11 @@ kind: Kustomization
 namespace: production
 
 resources:
-  - deployment-blue.yaml
-  - deployment-green.yaml
-  - service.yaml
+  - rollout.yaml
+  - service-public.yaml
+  - service-preview.yaml
 
 images:
-  - name: python-app-blue
-    newName: 109131609571.dkr.ecr.us-east-1.amazonaws.com/olenatrotsko/app
-    newTag: initial
-
-  - name: python-app-green
+  - name: python-app
     newName: 109131609571.dkr.ecr.us-east-1.amazonaws.com/olenatrotsko/app
     newTag: initial

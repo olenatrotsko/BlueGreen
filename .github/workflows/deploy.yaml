@@ -6,9 +6,11 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 env:
   AWS_REGION: us-east-1
-  ECR_REPOSITORY: olenatrotsko/app
   IMAGE: 109131609571.dkr.ecr.us-east-1.amazonaws.com/olenatrotsko/app
 
 jobs:
@@ -62,7 +64,7 @@ jobs:
         with:
           context: ./app
           push: true
-          tags: ${{ env.IMAGE }}:${{ github.sha }}
+          tags: ${{ secrets.ECR_IMAGE }}:${{ github.sha }}
 
   deploy:
     name: Deploy
@@ -79,6 +81,8 @@ jobs:
         kustomize-version: "3.6.1"
 
     - name: Update Kubernetes resources
+      env:
+        IMAGE: ${{ secrets.ECR_IMAGE }}
       run: |
         cd k8s
         kustomize edit set namespace production

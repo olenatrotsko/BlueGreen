@@ -10,5 +10,5 @@ resources:
 
 images:
 - name: python-app
-  newName: 109131609571.dkr.ecr.eu-west-1.amazonaws.com/production/app
-  newTag: 24fd9e3c8562243deb8b85f4b37a2e330f57f03f
+  newName: 109131609571.dkr.ecr.eu-west-1.amazonaws.com/production/python-app
+  newTag: e906171c8dc1a7d3978ceea0a368a9d778bae06b

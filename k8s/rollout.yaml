@@ -22,7 +22,7 @@ spec:
 
   strategy:
     blueGreen:
-      activeService: app-active
+      activeService: app-public
       previewService: app-preview
       autoPromotionEnabled: false
       scaleDownDelaySeconds: 3600
